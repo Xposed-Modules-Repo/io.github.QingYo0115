@@ -7,20 +7,27 @@
 
 > 交流反馈：QQ 群 **1072876614**（[入群指引](#交流与反馈)）｜Telegram：<https://t.me/qing_yo_666>
 
-当前为 v1.1.6（应用名：元宝自动日常），同时适配 **腾讯元宝 2.93.0（versionCode 70092103）** 与 **2.98.0（versionCode 70312178）** 的 LSPosed 模块。它把调度器、任务执行器和消息发送逻辑注入元宝进程，直接复用元宝自己的登录态、消息组件与福利中心 HTTP 通道，在后台完成签到与每日任务，**不使用无障碍服务，也不模拟屏幕点击**。
+当前为 v1.1.7（应用名：元宝自动日常），同时适配 **腾讯元宝 2.93.0（versionCode 70092103）** 与 **2.98.0（versionCode 70312178）** 的 LSPosed 模块。它把调度器、任务执行器和消息发送逻辑注入元宝进程，直接复用元宝自己的登录态、消息组件与福利中心 HTTP 通道，在后台完成签到与每日任务，**不使用无障碍服务，也不模拟屏幕点击**。
 
 > 仅适配并验证了元宝 2.93.0 与 2.98.0；其余版本请自行测试，不保证可用。版本不匹配时会在日志中提示，但默认继续尝试。
 
 ## 下载
 
-- **模块 v1.1.6（2.93.0 / 2.98.0 双版本）**：[`YuanbaoAutoDaily-1.1.6.apk`](https://github.com/QingYo0115/YuanbaoAutoDaily/releases/download/v1.1.6/YuanbaoAutoDaily-1.1.6.apk)（测试签名）
-  - SHA-256：`d549bb8c3e948d9136d5f835d0b58748c6df718906383dbf927002afbc5fc3b2`
+- **模块 v1.1.7（2.93.0 / 2.98.0 双版本）**：[`YuanbaoAutoDaily-1.1.7.apk`](https://github.com/QingYo0115/YuanbaoAutoDaily/releases/download/v1.1.7/YuanbaoAutoDaily-1.1.7.apk)（测试签名）
+  - SHA-256：`60fbb2de3aa6ce37096ac18e78c4d12c0118fc49c14d2f955fc052a02391c5c5`
 - **适配宿主：腾讯元宝 2.98.0**：[`Yuanbao-2.98.0.apk`](https://github.com/QingYo0115/YuanbaoAutoDaily/releases/download/yuanbao-2.98.0/Yuanbao-2.98.0.apk)
   - 包名 `com.tencent.hunyuan.app.chat`，versionCode `70312178`，SHA-256：`4f51d5533bbe24ec4be58d6f4cd92e5a1417e60556752485b540909f13055854`
   - 该 APK 为腾讯官方发布的客户端安装包，版权归腾讯公司所有；本仓库仅作适配版本存档，建议优先从官方渠道获取。
 - **适配宿主：腾讯元宝 2.93.0（旧版备份）**：[`Yuanbao-2.93.0.apk`](https://github.com/QingYo0115/YuanbaoAutoDaily/releases/download/yuanbao-2.93.0/Yuanbao-2.93.0.apk)
   - 包名 `com.tencent.hunyuan.app.chat`，versionCode `70092103`，SHA-256：`bc5291da87a4b19699f2e1b2beffe9a5262829341d3a224c9865c9262b86bad1`
-- v1.1.5 及更早版本见 [Releases](https://github.com/QingYo0115/YuanbaoAutoDaily/releases)。
+- v1.1.6 及更早版本见 [Releases](https://github.com/QingYo0115/YuanbaoAutoDaily/releases)。
+
+## v1.1.7 更新内容
+
+- 版本号升级为 v1.1.7（versionCode 10）。
+- 首页新增「QQ交流群」卡片，并置于 Telegram Channel、GitHub Repository 两张卡片之上；点击后打开加群链接。
+- 没啥用的更新，就是想更新了
+
 
 ## v1.1.6 更新内容
 
@@ -75,7 +82,7 @@
 - 日志记录更详细的执行阶段、任务开关/待办统计、发送耗时、进度变化、接口请求结果与异常堆栈，并保留最近 1500 行（最多 200000 字符），每条带 `[模块]` / `[宿主]` 来源标签；
 - 支持一键复制日志；支持通过系统文件选择器自选保存路径，将日志连同版本/时间信息导出为 UTF-8 文本文件；
 - 全新卡片式首页，自适应系统深浅色主题；状态、宿主版本、任务设置与日志分区展示，日志区固定高度并支持在框内滚动查看；
-- 首页底部提供 Telegram 频道与 GitHub 仓库入口，点击后通过系统浏览器或对应 App 打开；
+- 首页底部提供 QQ交流群、Telegram 频道与 GitHub 仓库入口，点击后通过系统浏览器或对应 App 打开；
 - 所有配置与日志保存在模块应用内，通过显式广播在模块 UI 与元宝宿主进程之间同步。
 
 ## 已验证结果
@@ -105,7 +112,7 @@ v1.1.5 及更早版本在腾讯元宝 2.93.0 上的历史验证记录：
 
 ## 安装
 
-1. 下载 `YuanbaoAutoDaily-1.1.6.apk`（见[下载](#下载)），或按下方「构建」一节自行编译；
+1. 下载 `YuanbaoAutoDaily-1.1.7.apk`（见[下载](#下载)），或按下方「构建」一节自行编译；
 2. 在 LSPosed 管理器中启用「元宝自动日常」，作用域勾选「腾讯元宝」（`com.tencent.hunyuan.app.chat`）；
 3. 强制停止并重新打开一次元宝，使模块在宿主进程中加载；
 4. 打开「元宝自动日常」，设置任务开关和定时时间，点击「保存并应用」。
@@ -172,7 +179,7 @@ bash build.sh
 
 不设置环境变量时，`build.sh` 会使用文件顶部的默认路径（原开发环境的 Termux 工作区 `.tmp` 路径）；Xposed API 的位置可通过 `XPOSED_API_JAR` 覆盖。
 
-产物：`YuanbaoAutoDaily/YuanbaoAutoDaily-1.1.6.apk`（使用测试签名，勿用于正式分发）。
+产物：`YuanbaoAutoDaily/YuanbaoAutoDaily-1.1.7.apk`（使用测试签名，勿用于正式分发）。
 
 ## 交流与反馈
 
